@@ -10,7 +10,7 @@
 
 This repository contains the data, code, results and figures for the manuscript:
 
-> *A Machine Learning Framework for Silver Nanoparticle Size Prediction: Integrating Autoencoder Imputation, Noise Augmentation, and Stacked Ensemble Learning* (under review).
+> *A Stacked Ensemble Learning Framework with Autoencoder Imputation and Noise Augmentation for Predicting Silver Nanoparticle Size* (under review at *Discover Nano*).
 
 The framework combines **missing-value imputation → data augmentation (noise or Gaussian copula) → a stacked ensemble of Random Forest, LightGBM and a deep neural network**. Every part that learns from data is fitted on the training fold only, and every test record is a real, unseen literature record.
 
@@ -69,7 +69,7 @@ AgNP-Size-Prediction/
 ├── data/                     raw and processed datasets, curation and parsing logs
 ├── results/                  all result tables (CSV), run logs, Paper_Tables.xlsx
 ├── figures/                  all manuscript and supplementary figures
-├── docs/                     detailed revision report and manuscript-to-file mapping
+├── docs/                     Supplementary Information, revision report and manuscript-to-file mapping
 ├── requirements.txt
 ├── run_all.sh                reproduces the full analysis
 └── LICENSE
@@ -116,6 +116,21 @@ python 02c_framework_as_titled.py
 | `data/synthetic_datasets_original.xlsx` | Original augmented sheets (used for comparison only) |
 
 Inputs: current, voltage, yield, zeta potential, pH, temperature, beaker volume, electrode gap and two electrode dimensions. Missing values are left empty and imputed inside each training fold.
+
+## Supplementary Information
+
+[`docs/Supplementary_Information.docx`](docs/Supplementary_Information.docx) is the Supplementary Information file of the manuscript:
+
+| Item | Content | Source in this repository |
+|---|---|---|
+| Table S1 | Raw dataset (33 records), value conversions, curated 30-record dataset | `data/arc_data_raw.xlsx`, `data/parsing_notes.csv`, `data/arc_data_v3_30.csv` |
+| Table S2 | Configurations selected in the nested cross-validation | `results/G_nested_original_selected.csv` |
+| Table S3 | Leave-one-study-out validation | `results/E_loso_copula.csv` |
+| Fig. S1 | Masking test of the imputation methods | `figures/figS1_masking_test.png` |
+| Fig. S2 | Augmentation before the split versus within the training folds | `figures/figM_S2_original_vs_corrected.png` |
+| Code S1 | Complete analysis code | `code/`, `run_all.sh` |
+
+The record-level change log is `data/v3_record_changes.csv`. Synthetic records are generated inside each training fold by the code (`code/framework_v3.py`), so no fixed synthetic dataset is used for the reported results; the original augmented sheets are kept in `data/synthetic_datasets_original.xlsx` for comparison only.
 
 ## Documentation
 
