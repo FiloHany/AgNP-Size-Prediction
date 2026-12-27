@@ -1,6 +1,6 @@
 # AgNP Size Prediction
 
-**Manuscript:** *A Machine Learning Framework for Silver Nanoparticle Size Prediction: Integrating Autoencoder Imputation, Noise Augmentation, and Stacked Ensemble Learning*
+**Manuscript:** *A Stacked Ensemble Learning Framework with Autoencoder Imputation and Noise Augmentation for Predicting Silver Nanoparticle Size* (original title: *A Machine Learning Framework for Silver Nanoparticle Size Prediction: Integrating Autoencoder Imputation, Noise Augmentation, and Stacked Ensemble Learning*)
 **Prepared by:** Eng. Filopater Hany (AI part) · November 2026
 **Purpose of this package:** the same scope, title and framework as the submitted paper and as package v2, now with the improvements discussed after v2: a cleaner dataset, 10-fold CV, physics-based input features, nested selection of the framework settings, and the analyses the reviewers requested. There is **no data leakage**: every test record is a real record that the imputer, the augmentation, the selection step and the models never saw.
 
